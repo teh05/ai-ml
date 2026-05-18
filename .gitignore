@@ -1,0 +1,6 @@
+data/*.db
+data/*.db-*
+flask_dashboard/.env
+__pycache__/
+*.pyc
+.env

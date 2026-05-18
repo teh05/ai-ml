@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor Suhu · pH · TDS</title>
+  <style>
+    :root { --bg: #0f1419; --card: #1a2332; --text: #e6edf3; --muted: #8b949e; --err: #f85149; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 1.5rem; }
+    h1 { font-size: 1.35rem; margin: 0 0 0.25rem; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; max-width: 720px; }
+    .card { background: var(--card); border-radius: 12px; padding: 1rem; border: 1px solid #30363d; }
+    .card label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.35rem; }
+    .card .val { font-size: 1.65rem; font-weight: 700; }
+    .banner { max-width: 720px; margin-bottom: 1rem; padding: 0.85rem; border-radius: 10px; background: rgba(248,81,73,.15); border: 1px solid var(--err); }
+    .meta { margin-top: 1rem; font-size: 0.8rem; color: var(--muted); }
+    code { background: #21262d; padding: 0.15rem 0.4rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Monitor sensor</h1>
+  <p class="sub">{{ source }} · refresh 5s · Grafana <code>http://localhost:3000</code></p>
+  {% if error %}
+  <div class="banner">{{ error }}</div>
+  {% endif %}
+  {% if data %}
+  <div class="grid">
+    <div class="card">
+      <label>Suhu</label>
+      <div class="val">{{ "%.1f"|format(data.suhu|float) }} °C</div>
+    </div>
+    <div class="card">
+      <label>pH</label>
+      <div class="val">{{ "%.2f"|format(data.ph|float) }}</div>
+    </div>
+    <div class="card">
+      <label>TDS</label>
+      <div class="val">{{ "%.0f"|format(data.tds|float) }} ppm</div>
+    </div>
+  </div>
+  {% if data.ts %}
+  <p class="meta">Terakhir: <code>{{ data.ts }}</code> (id {{ data.id }})</p>
+  {% endif %}
+  {% elif not error %}
+  <p class="sub">Belum ada data.</p>
+  {% endif %}
+  <script>setTimeout(function(){location.reload();},5000);</script>
+</body>
+</html>

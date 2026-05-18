@@ -1,0 +1,12 @@
+apiVersion: 1
+
+datasources:
+  - name: ESP32-Flask-API
+    uid: esp32-flask-api
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    isDefault: true
+    url: http://flask:5000
+    jsonData:
+      auth_method: none
+      global_queries: []

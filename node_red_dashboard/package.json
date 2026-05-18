@@ -1,0 +1,17 @@
+{
+  "name": "node_red_dashboard",
+  "version": "1.0.0",
+  "description": "Node-RED + Dashboard: poll ESP32 /telemetry, gauge + chart (WebSocket ke browser).",
+  "scripts": {
+    "start": "node-red --userDir . --settings ./settings.js",
+    "start:verbose": "node-red -v --userDir . --settings ./settings.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "node-red": "^4.1.10",
+    "node-red-dashboard": "^3.6.6"
+  }
+}
